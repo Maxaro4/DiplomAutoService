@@ -1,0 +1,57 @@
+﻿<Window x:Class="DiplomAutoService.Views.StockWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Управление складом" Height="550" Width="950"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Склад запчастей" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+
+        <!-- Кнопки -->
+        <WrapPanel Grid.Row="1" Margin="0,0,0,10">
+            <Button Name="btnRefresh" Content="Обновить" Width="100" Margin="5" 
+                    Background="#3498DB" Foreground="White" Click="btnRefresh_Click"/>
+            <Button Name="btnShowLow" Content="Дефицит" Width="100" Margin="5" 
+                    Background="#E74C3C" Foreground="White" Click="btnShowLow_Click"/>
+            <Button Name="btnIncome" Content="Приход (+)" Width="100" Margin="5" 
+                    Background="#27AE60" Foreground="White" Click="btnIncome_Click"/>
+            <Button Name="btnOutcome" Content="Расход (-)" Width="100" Margin="5" 
+                    Background="#E67E22" Foreground="White" Click="btnOutcome_Click"/>
+            <Button Name="btnReserve" Content="В резерв" Width="100" Margin="5" 
+                    Background="#3498DB" Foreground="White" Click="btnReserve_Click"/>
+            <Button Name="btnUnreserve" Content="Снять резерв" Width="100" Margin="5" 
+                    Background="#9B59B6" Foreground="White" Click="btnUnreserve_Click"/>
+            <Button Name="btnCommit" Content="Подтвердить" Width="100" Margin="5" 
+                    Background="#1ABC9C" Foreground="White" Click="btnCommit_Click"/>
+            <Button Name="btnShowReserved" Content="Показать резерв" Width="120" Margin="5" 
+                    Background="#F39C12" Foreground="White" Click="btnShowReserved_Click"/>
+            <Button Name="btnAddPart" Content="Добавить" Width="100" Margin="5" 
+                    Background="#2C3E50" Foreground="White" Click="btnAddPart_Click"/>
+            <!-- НОВАЯ КНОПКА УДАЛЕНИЯ -->
+            <Button Name="btnDeletePart" Content="Удалить" Width="100" Margin="5" 
+                    Background="#E74C3C" Foreground="White" Click="btnDeletePart_Click"/>
+            <Button Name="btnClose" Content="Закрыть" Width="100" Margin="5" 
+                    Background="#7F8C8D" Foreground="White" Click="btnClose_Click"/>
+        </WrapPanel>
+
+        <!-- Таблица -->
+        <DataGrid Grid.Row="2" Name="dgParts" 
+                  AutoGenerateColumns="True"
+                  AlternatingRowBackground="#F0F0F0"
+                  IsReadOnly="True"/>
+
+        <!-- Статус -->
+        <StatusBar Grid.Row="3" Background="#7F8C8D">
+            <StatusBarItem>
+                <TextBlock Name="lblStatus" Foreground="White" Text="Готов"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

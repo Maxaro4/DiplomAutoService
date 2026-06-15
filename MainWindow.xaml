@@ -1,0 +1,46 @@
+﻿<Window x:Class="DiplomAutoService.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DiplomAutoService" Height="600" Width="1000"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#2C3E50" Padding="10">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Name="lblUserInfo" Foreground="White" FontSize="14" VerticalAlignment="Center"/>
+                <Button Name="btnLogout" Content="Выйти" Width="80" Margin="20,0,0,0" 
+                        Background="#E74C3C" Foreground="White" Click="btnLogout_Click"/>
+            </StackPanel>
+        </Border>
+
+        <Menu Grid.Row="1" Background="#ECF0F1">
+            <MenuItem Header="Заказы" Name="menuOrders" Click="Orders_Click"/>
+            <MenuItem Header="Склад" Name="menuStock" Click="Stock_Click"/>
+            <MenuItem Header="Клиенты" Name="menuClients" Click="Clients_Click"/>
+            <MenuItem Header="Отчёты" Name="menuReports" Click="Reports_Click"/>
+            <MenuItem Header="Планирование" Name="menuSchedule" Click="Schedule_Click"/>
+            <MenuItem Header="Пользователи" Name="menuUsers" Click="Users_Click"/>
+        </Menu>
+
+        <Border Grid.Row="2" Background="#F8F9FA" Padding="20">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Name="lblWelcome" FontSize="18" FontWeight="Bold" TextAlignment="Center"/>
+                <TextBlock Text="Выберите раздел в меню для начала работы" 
+                           FontSize="14" Foreground="Gray" TextAlignment="Center" Margin="0,10,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <StatusBar Grid.Row="3" Background="#7F8C8D">
+            <StatusBarItem>
+                <TextBlock Name="lblStatus" Foreground="White" Text="Готов"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

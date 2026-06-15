@@ -1,0 +1,39 @@
+﻿<Window x:Class="DiplomAutoService.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Авторизация - DiplomAutoService" Height="250" Width="380"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="80"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0" Grid.ColumnSpan="2" 
+                   Text="Информационная система автосервиса" 
+                   FontSize="14" FontWeight="Bold"
+                   HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+        <Label Grid.Row="1" Grid.Column="0" Content="Логин:"/>
+        <TextBox Grid.Row="1" Grid.Column="1" Name="txtLogin" Margin="5" Height="30"/>
+
+        <Label Grid.Row="2" Grid.Column="0" Content="Пароль:"/>
+        <PasswordBox Grid.Row="2" Grid.Column="1" Name="txtPassword" Margin="5" Height="30"/>
+
+        <Button Grid.Row="3" Grid.ColumnSpan="2" Name="btnLogin" 
+                Content="Войти" Width="120" Height="35"
+                HorizontalAlignment="Center" Margin="0,15,0,0"
+                Background="#27AE60" Foreground="White"
+                Click="btnLogin_Click"/>
+
+        <TextBlock Grid.Row="4" Grid.ColumnSpan="2" Name="lblError" 
+                   Foreground="Red" HorizontalAlignment="Center" Margin="0,10,0,0"/>
+    </Grid>
+</Window>
